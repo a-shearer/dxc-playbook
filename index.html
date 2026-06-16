@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DXC Technology Seller Playbook — interop.io</title>
+<style>
+  :root {
+    --ink: #13212d;
+    --muted: #516171;
+    --paper: #f4f7f8;
+    --panel: #fff;
+    --line: #d8e2e7;
+    --teal: #0c6672;
+    --teal-light: #e6f2f4;
+    --orange: #FF7D45;
+    --orange-light: #fff3ee;
+    --dxc-red: #c01933;
+    --dxc-red-light: #fdf0f2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-bottom: 2px solid var(--dxc-red);
+  }
+  nav .logo {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  nav .logo span { color: var(--orange); }
+  nav .divider { color: #4a6070; margin: 0 4px; }
+  nav .partner-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--dxc-red);
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: #fff;
+    padding: 48px 24px 40px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 7vw, 44px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--orange);
+  }
+  .hero p {
+    font-size: 15px;
+    color: #a2b4bb;
+    max-width: 380px;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .btn {
+    display: block;
+    text-align: center;
+    padding: 12px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: opacity .15s;
+  }
+  .btn:active { opacity: .8; }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-secondary { background: transparent; color: #fff; border: 1.5px solid #2a3f4e; }
+  .btn-dxc { background: var(--dxc-red); color: #fff; }
+  .btn-ghost { background: transparent; color: #fff; border: 1.5px solid #2a3f4e; }
+
+  /* ── SHELL (content sections) ── */
+  .shell { background: var(--paper); }
+
+  /* ── SUMMARY CARD ── */
+  .summary-card {
+    background: var(--panel);
+    border-radius: 10px;
+    margin: 20px 16px;
+    padding: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  }
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .summary-card h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .summary-card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .proof-box {
+    background: var(--teal-light);
+    border-left: 3px solid var(--teal);
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .proof-box strong { color: var(--teal); }
+
+  /* ── REASON GRID ── */
+  .reason-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0 16px 20px;
+  }
+  .reason-card {
+    background: var(--panel);
+    border-radius: 8px;
+    padding: 16px 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.07);
+  }
+  .reason-icon {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .reason-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .reason-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* ── SECTIONS ── */
+  .content-section {
+    display: none;
+    padding: 0 0 40px;
+  }
+  .content-section.active { display: block; }
+
+  .section-header {
+    background: var(--ink);
+    color: #fff;
+    padding: 20px 20px 16px;
+  }
+  .section-header .eyebrow { margin-bottom: 6px; }
+  .section-header h2 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+  }
+  .section-header p {
+    font-size: 13px;
+    color: #a2b4bb;
+    margin-top: 6px;
+  }
+
+  /* ── SIGNAL CARDS ── */
+  .card-list { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+
+  .signal-card {
+    background: var(--panel);
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.07);
+    border-left: 3px solid transparent;
+  }
+  .signal-card.tier-1 { border-left-color: var(--dxc-red); }
+  .signal-card.tier-2 { border-left-color: var(--orange); }
+  .signal-card.tier-3 { border-left-color: var(--teal); }
+
+  .signal-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .signal-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+  .badge-hot { background: var(--dxc-red-light); color: var(--dxc-red); }
+  .badge-warm { background: var(--orange-light); color: #c45a1a; }
+  .badge-cold { background: var(--teal-light); color: var(--teal); }
+
+  .signal-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .signal-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .signal-card .ask {
+    margin-top: 10px;
+    background: var(--paper);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--ink);
+  }
+  .signal-card .ask strong { display: block; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+
+  /* ── DOORS ── */
+  .door-card {
+    background: var(--panel);
+    border-radius: 8px;
+    padding: 18px 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.07);
+  }
+  .door-number {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 6px;
+  }
+  .door-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+  .door-card .description { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
+  .door-card .icp {
+    font-size: 12px;
+    background: var(--paper);
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+  }
+  .door-card .icp strong { color: var(--ink); }
+  .door-card .opener {
+    background: var(--teal-light);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--ink);
+    font-style: italic;
+    border-left: 3px solid var(--teal);
+    line-height: 1.5;
+  }
+  .opener-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-style: normal;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ── BATTLE CARDS ── */
+  .battle-card {
+    background: var(--panel);
+    border-radius: 8px;
+    padding: 18px 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.07);
+  }
+  .battle-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .battle-card .objection-text {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 12px;
+    padding-left: 10px;
+    border-left: 2px solid var(--line);
+  }
+  .response-block {
+    background: var(--teal-light);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .response-block .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .proof-stat {
+    margin-top: 10px;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .proof-stat strong { color: var(--orange); font-size: 18px; display: block; }
+
+  /* ── OBJECTIONS ── */
+  .objection-card {
+    background: var(--panel);
+    border-radius: 8px;
+    padding: 18px 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.07);
+  }
+  .objection-card h3 { font-size: 14px; font-weight: 700; color: var(--dxc-red); margin-bottom: 6px; }
+  .objection-card .quote {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+  .flip {
+    background: var(--paper);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .flip .flip-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .flip p { font-size: 13px; line-height: 1.6; }
+  .flip .anchor {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: #a2b4bb;
+    padding: 28px 20px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  footer strong { color: #fff; }
+  footer a { color: var(--orange); text-decoration: none; }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    z-index: 99;
+    box-shadow: 0 -2px 10px rgba(0,0,0,.08);
+  }
+  .nav-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 4px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    gap: 3px;
+    letter-spacing: .02em;
+    transition: color .15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-tab .icon { font-size: 18px; }
+  .nav-tab.active { color: var(--teal); }
+  .nav-tab.active .icon { filter: none; }
+
+  .page-pad { padding-bottom: 72px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">interop<span>.io</span></span>
+  <span class="divider">×</span>
+  <span class="partner-badge">DXC Technology</span>
+</nav>
+
+<main id="app">
+
+  <!-- HOME SECTION -->
+  <section class="hero" id="home">
+    <div class="eyebrow">DXC Technology Seller Playbook</div>
+    <h1>Where the Desktop<br>Gets to <em>Work.</em></h1>
+    <p>A practical account guide for spotting where interop.io helps DXC clients connect fragmented trading desktops — without ripping out what's already there.</p>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="showSection('signals')">Spot signals</button>
+      <button class="btn btn-secondary" onclick="showSection('doors')">Open doors</button>
+      <button class="btn btn-dxc" onclick="showSection('battlecards')">Battle cards</button>
+      <button class="btn btn-ghost" onclick="showSection('objections')">Handle objections</button>
+    </div>
+  </section>
+
+  <div class="shell page-pad">
+
+    <!-- SUMMARY CARD -->
+    <div class="summary-card">
+      <div class="section-label">The 30-second version</div>
+      <h2>A DXC service for the desktop where trading actually happens.</h2>
+      <p>DXC delivers transformation at scale. interop.io is the infrastructure layer that makes the desktop ready for AI — connecting apps, surfacing context, and eliminating the manual data-passing that slows traders down.</p>
+      <div class="proof-box">
+        <strong>No rip and replace.</strong> interop.io connects what's already there — OMS, EMS, Bloomberg, compliance tools, internal apps — without requiring clients to replatform. DXC handles the integration; interop.io provides the connective tissue.
+      </div>
+    </div>
+
+    <!-- REASON GRID -->
+    <div class="reason-grid">
+      <div class="reason-card">
+        <div class="reason-icon">🔗</div>
+        <h3>Connect legacy + modern</h3>
+        <p>Works with existing desktop estates. No migration needed.</p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-icon">🤖</div>
+        <h3>AI-ready desktop</h3>
+        <p>Surfaces context to AI tools. Makes automation actionable.</p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-icon">⚡</div>
+        <h3>Trader productivity</h3>
+        <p>Eliminates copy-paste between apps. One click, full context.</p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-icon">🏦</div>
+        <h3>Tier 1 validated</h3>
+        <p>Live at Citi, JPMorgan, BNY Mellon, Broadridge & more.</p>
+      </div>
+    </div>
+
+    <!-- SIGNALS SECTION -->
+    <section class="content-section" id="signals">
+      <div class="section-header">
+        <div class="eyebrow">Buying signals</div>
+        <h2>When to bring interop.io into a DXC conversation</h2>
+        <p>Look for these triggers in discovery calls, RFPs, and account reviews.</p>
+      </div>
+      <div class="card-list">
+
+        <div class="signal-card tier-1">
+          <div class="signal-meta">
+            <span class="signal-badge badge-hot">🔴 Hot</span>
+          </div>
+          <h3>"Our traders are still copying data between screens."</h3>
+          <p>Manual data transfer between OMS, EMS, market data, and compliance tools is a direct signal. Every firm with a fragmented desktop has this problem — most have stopped noticing it.</p>
+          <div class="ask">
+            <strong>Your next question</strong>
+            "How many apps does a typical trader have open at once — and how often are they moving data between them manually?"
+          </div>
+        </div>
+
+        <div class="signal-card tier-1">
+          <div class="signal-meta">
+            <span class="signal-badge badge-hot">🔴 Hot</span>
+          </div>
+          <h3>AI investment with no desktop layer underneath it.</h3>
+          <p>If the client is deploying Copilot, a custom LLM, or AI analytics tools — but those tools can't access live context from the trading desktop — the investment is severely limited.</p>
+          <div class="ask">
+            <strong>Your next question</strong>
+            "When your AI assistant surfaces a recommendation, what does a trader have to do to act on it?"
+          </div>
+        </div>
+
+        <div class="signal-card tier-2">
+          <div class="signal-meta">
+            <span class="signal-badge badge-warm">🟠 Warm</span>
+          </div>
+          <h3>Desktop transformation or modernisation programme.</h3>
+          <p>Any initiative around digital workplace, trader desktop refresh, or front-office productivity is a natural conversation. Ask what the desktop layer looks like before leading with platform.</p>
+          <div class="ask">
+            <strong>Your next question</strong>
+            "Is there an existing desktop interoperability strategy, or is the assumption that each new tool will integrate individually?"
+          </div>
+        </div>
+
+        <div class="signal-card tier-2">
+          <div class="signal-meta">
+            <span class="signal-badge badge-warm">🟠 Warm</span>
+          </div>
+          <h3>OpenFin or previous interop initiative that stalled.</h3>
+          <p>Firms that explored desktop interop before — and found it too expensive, too slow, or too developer-heavy — are ideal targets. interop.io deploys faster and integrates without rebuilding apps.</p>
+          <div class="ask">
+            <strong>Your next question</strong>
+            "Have you looked at desktop interoperability before? What happened with that?"
+          </div>
+        </div>
+
+        <div class="signal-card tier-3">
+          <div class="signal-meta">
+            <span class="signal-badge badge-cold">🔵 Qualifying</span>
+          </div>
+          <h3>Regulatory pressure on audit trails and workflow documentation.</h3>
+          <p>Compliance and surveillance requirements create demand for structured, traceable workflows. io.Insights gives ops and risk teams visibility into how the desktop is actually used.</p>
+          <div class="ask">
+            <strong>Your next question</strong>
+            "How are you currently capturing audit trails for trader workflows across third-party tools?"
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DOORS SECTION -->
+    <section class="content-section" id="doors">
+      <div class="section-header">
+        <div class="eyebrow">Four doors, one platform</div>
+        <h2>How to enter the interop.io conversation</h2>
+        <p>Each door leads to the same outcome — a connected, AI-ready desktop. Pick the one that fits what the client is already talking about.</p>
+      </div>
+      <div class="card-list">
+
+        <div class="door-card">
+          <div class="door-number">Door 01</div>
+          <h3>The AI Enablement Door</h3>
+          <div class="description">Client is investing in AI but hasn't solved the desktop context problem. interop.io is what makes those AI investments actionable at the point of trade.</div>
+          <div class="icp"><strong>Best for:</strong> Firms deploying Copilot, custom LLMs, or AI analytics into front-office roles</div>
+          <div class="opener">
+            <span class="opener-label">Conversation opener</span>
+            "One thing we're seeing is that AI tools are only as useful as the context they can access. If the trading desktop is still siloed, AI recommendations become another thing a trader has to manually act on. There's a layer that fixes that — want me to show you how it works?"
+          </div>
+        </div>
+
+        <div class="door-card">
+          <div class="door-number">Door 02</div>
+          <h3>The Trader Productivity Door</h3>
+          <div class="description">Lead with the time-and-error story. Every second a trader spends copying data between apps is risk. That's measurable — and DXC can deliver the fix as a managed service.</div>
+          <div class="icp"><strong>Best for:</strong> Capital markets firms with large trading floors and established desktop estates</div>
+          <div class="opener">
+            <span class="opener-label">Conversation opener</span>
+            "We've seen trading desks cut the time-to-act on a trade by over 60% just by connecting the apps they already use. No new software — just removing the friction between screens. Worth 20 minutes to walk through what that looks like?"
+          </div>
+        </div>
+
+        <div class="door-card">
+          <div class="door-number">Door 03</div>
+          <h3>The Modernisation Door</h3>
+          <div class="description">Client is mid-transformation and trying to avoid a full replatform. interop.io connects legacy and modern apps without requiring either to change — making it a safe, fast win within a larger DXC programme.</div>
+          <div class="icp"><strong>Best for:</strong> Clients mid-way through digital transformation, reluctant to add scope</div>
+          <div class="opener">
+            <span class="opener-label">Conversation opener</span>
+            "One thing we've learned is that the hardest part of desktop transformation isn't the new apps — it's getting them to talk to the old ones. We've got a way to bridge that without touching your existing stack."
+          </div>
+        </div>
+
+        <div class="door-card">
+          <div class="door-number">Door 04</div>
+          <h3>The Compliance & Ops Door</h3>
+          <div class="description">Risk and ops teams are underserved by current tooling. io.Insights surfaces how the desktop is used — giving compliance, surveillance, and ops teams data they've never had before.</div>
+          <div class="icp"><strong>Best for:</strong> Firms with strong compliance pressure, surveillance mandates, or cost-per-trade scrutiny</div>
+          <div class="opener">
+            <span class="opener-label">Conversation opener</span>
+            "Most firms have good surveillance on their comms and orders — but very little visibility into what's actually happening on the desktop between those events. There's a way to close that gap that doesn't require a new compliance platform."
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BATTLE CARDS SECTION -->
+    <section class="content-section" id="battlecards">
+      <div class="section-header">
+        <div class="eyebrow">Battle cards</div>
+        <h2>When the client brings up the competition</h2>
+        <p>How interop.io compares — and how to position it when names come up.</p>
+      </div>
+      <div class="card-list">
+
+        <div class="battle-card">
+          <h3>vs. here.io / OpenFin</h3>
+          <div class="objection-text">"We've looked at OpenFin / we're already using here.io."</div>
+          <div class="response-block">
+            <span class="label">How to respond</span>
+            OpenFin/here.io requires apps to be rebuilt or repackaged to participate in their container. interop.io connects existing apps as-is — including web, native, and legacy — via the FDC3 open standard. We're not a container replacement; we're what makes your whole desktop interoperable, regardless of what's already there.
+          </div>
+          <div class="proof-stat">
+            <strong>FDC3 2.0</strong>
+            interop.io is the only platform certified conformant under FDC3 2.0 — the industry standard for desktop interoperability.
+          </div>
+        </div>
+
+        <div class="battle-card">
+          <h3>vs. "We'll build it ourselves"</h3>
+          <div class="objection-text">"Our engineering team can handle the integrations."</div>
+          <div class="response-block">
+            <span class="label">How to respond</span>
+            We hear this often. The challenge isn't connecting two apps — it's maintaining those connections as apps update, vendors change APIs, and new tools get added. interop.io manages that lifecycle centrally, so your engineers can focus on trading logic, not plumbing. And we deploy in weeks, not quarters.
+          </div>
+          <div class="proof-stat">
+            <strong>60%+</strong>
+            Reduction in time-to-act on trades reported by interop.io clients after deployment.
+          </div>
+        </div>
+
+        <div class="battle-card">
+          <h3>vs. Microsoft / Copilot</h3>
+          <div class="objection-text">"We're going all-in on Microsoft — Copilot will handle this."</div>
+          <div class="response-block">
+            <span class="label">How to respond</span>
+            Copilot is a great interface layer — but it needs context to be useful. If a trader's OMS, Bloomberg, and internal risk tools aren't sharing data, Copilot is working blind. interop.io is the data layer that makes Copilot (and any AI tool) actually work on the trading desktop. We're complementary, not competitive.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- OBJECTIONS SECTION -->
+    <section class="content-section" id="objections">
+      <div class="section-header">
+        <div class="eyebrow">Objection handling</div>
+        <h2>The responses that move deals forward</h2>
+        <p>Common blockers — and how to reframe them.</p>
+      </div>
+      <div class="card-list">
+
+        <div class="objection-card">
+          <h3>💸 "The budget isn't there right now."</h3>
+          <div class="quote">"We're in a cost-reduction cycle. This isn't the right time."</div>
+          <div class="flip">
+            <span class="flip-label">Reframe</span>
+            <p>The cost of manual data transfer at a trading desk isn't visible on a P&L — but it's real. If one trader is losing 20 minutes a day to copy-paste between apps, across a desk of 50, that's nearly 500 hours a year of productive time. We can help you quantify the current cost before the budget conversation happens.</p>
+            <div class="anchor">→ Ask for a discovery session to build the business case together.</div>
+          </div>
+        </div>
+
+        <div class="objection-card">
+          <h3>🔧 "We're in the middle of a platform migration."</h3>
+          <div class="quote">"We can't take on anything new until the current programme lands."</div>
+          <div class="flip">
+            <span class="flip-label">Reframe</span>
+            <p>interop.io is specifically designed to sit alongside migrations — not wait for them. It connects old and new apps during a transition, reducing the risk of productivity loss mid-programme. Some of our largest deployments started as bridges during exactly this kind of initiative.</p>
+            <div class="anchor">→ Position as a migration accelerator, not additional scope.</div>
+          </div>
+        </div>
+
+        <div class="objection-card">
+          <h3>🏢 "We need to go through procurement / IT."</h3>
+          <div class="quote">"I like it, but I can't make this call."</div>
+          <div class="flip">
+            <span class="flip-label">Reframe</span>
+            <p>Perfect. Let's make sure you have what you need to make the case internally. interop.io is already deployed at Citi, JPMorgan, BNY Mellon, and Broadridge — so IT and procurement teams typically have a fast reference path. We can provide a technical overview and reference contacts if that helps.</p>
+            <div class="anchor">→ Offer to support the internal champion with a reference pack.</div>
+          </div>
+        </div>
+
+        <div class="objection-card">
+          <h3>🤝 "We already have a relationship with OpenFin / here.io."</h3>
+          <div class="quote">"We're committed to our current vendor."</div>
+          <div class="flip">
+            <span class="flip-label">Reframe</span>
+            <p>Worth understanding what that relationship covers. If it's a container for specific apps, that's different from a firm-wide interoperability strategy. interop.io often works alongside existing vendor relationships — connecting apps that aren't in that ecosystem. What does their current coverage actually include?</p>
+            <div class="anchor">→ Probe for coverage gaps rather than challenging the relationship.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- .shell -->
+
+</main>
+
+<footer>
+  <strong>interop.io × DXC Technology</strong><br>
+  For DXC account teams only. Not for external distribution.<br>
+  Questions? Contact <a href="mailto:anna@interop.io">anna@interop.io</a>
+</footer>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="nav-tab active" onclick="showHome()" id="tab-home">
+    <span class="icon">🏠</span>Home
+  </button>
+  <button class="nav-tab" onclick="showSection('signals')" id="tab-signals">
+    <span class="icon">📡</span>Signals
+  </button>
+  <button class="nav-tab" onclick="showSection('doors')" id="tab-doors">
+    <span class="icon">🚪</span>Doors
+  </button>
+  <button class="nav-tab" onclick="showSection('battlecards')" id="tab-battlecards">
+    <span class="icon">⚔️</span>Battle
+  </button>
+</div>
+
+<script>
+  const sections = ['signals', 'doors', 'battlecards', 'objections'];
+
+  function showSection(id) {
+    sections.forEach(s => {
+      document.getElementById(s).classList.remove('active');
+    });
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.add('active');
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    // Update bottom nav
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    const tab = document.getElementById('tab-' + id);
+    if (tab) tab.classList.add('active');
+  }
+
+  function showHome() {
+    sections.forEach(s => document.getElementById(s).classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-home').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
